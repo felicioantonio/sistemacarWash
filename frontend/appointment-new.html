@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Novo Agendamento</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+    <link rel="stylesheet" href="css/appointment-new.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">
+                / <a href="carwashes.html" class="breadcrumb-link">CarWashes</a>
+                / <a href="#" id="breadcrumb-carwash" class="breadcrumb-link">…</a>
+                / Agendar
+            </span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <button id="btn-back" class="btn-ghost btn-back" type="button">
+            ← Voltar aos detalhes
+        </button>
+
+        <header class="page-header">
+            <div>
+                <h1>Novo Agendamento</h1>
+                <p class="page-subtitle">Escolha a data e o horário que prefere.</p>
+            </div>
+        </header>
+
+        <!-- Resumo do carwash + serviço -->
+        <section id="summary" class="summary-card" aria-label="Resumo">
+            <div id="summary-loading" class="summary-loading">A carregar…</div>
+
+            <div id="summary-content" hidden>
+                <div class="summary-row">
+                    <div class="summary-label">CarWash</div>
+                    <div class="summary-value" id="sum-carwash-nome">…</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Endereço</div>
+                    <div class="summary-value" id="sum-carwash-endereco">…</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Serviço</div>
+                    <div class="summary-value" id="sum-servico-nome">…</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Duração</div>
+                    <div class="summary-value" id="sum-servico-duracao">…</div>
+                </div>
+                <div class="summary-row summary-row--highlight">
+                    <div class="summary-label">Preço</div>
+                    <div class="summary-value" id="sum-servico-preco">…</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passo 1: data -->
+        <section class="booking-step" aria-label="Escolher data">
+            <header class="booking-step-header">
+                <span class="step-number">1</span>
+                <h2>Escolha a data</h2>
+            </header>
+
+            <div class="field">
+                <input class="input-dark" type="date" id="date-input" aria-label="Data do agendamento" required>
+            </div>
+        </section>
+
+        <!-- Passo 2: horário -->
+        <section class="booking-step" aria-label="Escolher horário">
+            <header class="booking-step-header">
+                <span class="step-number">2</span>
+                <h2>Escolha o horário</h2>
+            </header>
+
+            <div id="slots-loading" class="slots-loading">Escolha uma data primeiro.</div>
+            <div id="slots-grid" class="slots-grid" hidden></div>
+            <div id="slots-empty" class="slots-empty" hidden>
+                Não há horários disponíveis nesta data.
+            </div>
+
+            <div id="slots-selected" class="slots-selected" hidden>
+                <span>Horário selecionado:</span>
+                <strong id="slot-selected-value">…</strong>
+            </div>
+        </section>
+
+        <!-- Passo 3: observações -->
+        <section class="booking-step" aria-label="Observações">
+            <header class="booking-step-header">
+                <span class="step-number">3</span>
+                <h2>Observações <span class="optional-mark">(opcional)</span></h2>
+            </header>
+
+            <div class="field">
+                <textarea class="input-dark" id="obs-input" rows="3" maxlength="500"
+                    placeholder="Ex.: levo o carro às 08:00, por favor…"></textarea>
+            </div>
+        </section>
+
+        <!-- Confirmação -->
+        <section class="booking-confirm">
+            <button type="button" id="btn-confirm" class="btn-primary" disabled>
+                Confirmar agendamento
+            </button>
+            <p id="confirm-hint" class="confirm-hint">
+                Escolha data e horário para continuar.
+            </p>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/appointment-new.js"></script>
+</body>
+
+</html>

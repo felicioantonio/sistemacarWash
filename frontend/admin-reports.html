@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Relatórios</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin-reports.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">/ Relatórios</span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Relatórios</h1>
+                <p class="page-subtitle">Estatísticas e visão geral do sistema.</p>
+            </div>
+        </header>
+
+        <!-- KPIs -->
+        <section class="kpi-grid" aria-label="Indicadores">
+            <div class="kpi-card">
+                <span class="kpi-label">Utilizadores</span>
+                <strong class="kpi-value" id="kpi-users">—</strong>
+                <span class="kpi-meta" id="kpi-users-meta">—</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">CarWashes ativos</span>
+                <strong class="kpi-value" id="kpi-carwashes">—</strong>
+                <span class="kpi-meta" id="kpi-carwashes-meta">—</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Agendamentos concluídos</span>
+                <strong class="kpi-value" id="kpi-appts">—</strong>
+                <span class="kpi-meta" id="kpi-appts-meta">—</span>
+            </div>
+            <div class="kpi-card kpi-card--highlight">
+                <span class="kpi-label">Receita do mês</span>
+                <strong class="kpi-value" id="kpi-revenue">—</strong>
+                <span class="kpi-meta" id="kpi-revenue-meta">—</span>
+            </div>
+        </section>
+
+        <!-- Gráficos -->
+        <section class="charts-grid" aria-label="Gráficos">
+
+            <article class="chart-card chart-card--wide">
+                <header class="chart-card-header">
+                    <h2>Receita (últimos 6 meses)</h2>
+                </header>
+                <div class="chart-container">
+                    <canvas id="chart-revenue"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <header class="chart-card-header">
+                    <h2>Agendamentos por estado</h2>
+                </header>
+                <div class="chart-container">
+                    <canvas id="chart-status"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <header class="chart-card-header">
+                    <h2>Utilizadores por role</h2>
+                </header>
+                <div class="chart-container">
+                    <canvas id="chart-roles"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card chart-card--wide">
+                <header class="chart-card-header">
+                    <h2>Top CarWashes</h2>
+                </header>
+                <div class="chart-container">
+                    <canvas id="chart-top-carwashes"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/admin-reports.js"></script>
+</body>
+
+</html>

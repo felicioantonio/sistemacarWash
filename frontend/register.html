@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Criar Conta</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="login-page">
+    <main class="login-shell">
+
+        <section class="brand-panel" aria-label="Apresentação SmartWash">
+            <span class="brand-badge">
+                <span class="dot" aria-hidden="true"></span>
+                Plataforma Digital de CarWash
+            </span>
+            <div class="brand-logo-wrap">
+                <img src="assets/logs/CAR%20WASH%20(FV).jpg" alt="Logotipo SmartWash Car Wash" class="brand-logo"
+                    width="320" height="320">
+            </div>
+            <div class="brand-copy">
+                <h1>Junte-se à plataforma SmartWash.</h1>
+                <p>Crie a sua conta para agendar lavagens sem filas ou para gerir o seu próprio estabelecimento de
+                    CarWash.</p>
+            </div>
+            <footer class="brand-footer">
+                &copy; 2026 SmartWash &mdash; Sistema de Agendamento de CarWash (UEM)
+            </footer>
+        </section>
+
+        <section class="form-panel" aria-label="Registo">
+            <div class="mobile-brand">
+                <img src="assets/logs/CAR%20WASH%20(FV).jpg" alt="Logotipo SmartWash" width="56" height="56">
+                <div>
+                    <strong>SmartWash</strong>
+                    <span>Criar conta</span>
+                </div>
+            </div>
+
+            <header class="form-header">
+                <h2>Criar Nova Conta</h2>
+                <p>Preencha os dados abaixo para começar.</p>
+            </header>
+
+            <form id="register-form" class="login-form" novalidate>
+
+                <fieldset class="role-fieldset">
+                    <legend>Tipo de conta <span class="required" aria-hidden="true">*</span></legend>
+                    <div class="role-grid">
+                        <label class="role-card">
+                            <input type="radio" name="perfil" value="CLIENTE" checked>
+                            <div>
+                                <strong>Cliente</strong>
+                                <span>Agendar lavagens</span>
+                            </div>
+                        </label>
+                        <label class="role-card">
+                            <input type="radio" name="perfil" value="PROPRIETARIO">
+                            <div>
+                                <strong>Proprietário</strong>
+                                <span>Gerir CarWash</span>
+                            </div>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="field">
+                    <label for="reg-nome">
+                        Nome completo <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="input" type="text" id="reg-nome" name="nome" autocomplete="name"
+                        placeholder="Como devemos chamar-lhe?" required minlength="2" maxlength="150">
+                    <div id="reg-nome-error" class="error-msg" hidden></div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="reg-telefone">
+                            Telefone <small class="hint-inline">(opcional)</small>
+                        </label>
+                        <input class="input" type="tel" id="reg-telefone" name="telefone" autocomplete="tel"
+                            placeholder="+258 84 000 0000" maxlength="30">
+                        <div id="reg-telefone-error" class="error-msg" hidden></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="reg-email">
+                            E-mail <span class="required" aria-hidden="true">*</span>
+                        </label>
+                        <input class="input" type="email" id="reg-email" name="email" autocomplete="username"
+                            placeholder="seu@email.com" required>
+                        <div id="reg-email-error" class="error-msg" hidden></div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="reg-senha">
+                        Palavra-passe <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="input" type="password" id="reg-senha" name="senha" autocomplete="new-password"
+                        placeholder="Mínimo 6 caracteres" required minlength="6" maxlength="100">
+                    <div id="reg-senha-error" class="error-msg" hidden></div>
+                </div>
+
+                <div class="field">
+                    <label for="reg-confirmar">
+                        Confirmar palavra-passe <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="input" type="password" id="reg-confirmar" name="confirmar" autocomplete="new-password"
+                        placeholder="Repita a palavra-passe" required>
+                    <div id="reg-confirmar-error" class="error-msg" hidden></div>
+                </div>
+
+                <button type="submit" class="btn-primary">Criar conta &rarr;</button>
+
+                <p class="auth-switch-note">
+                    Já tem conta? <a href="login.html">Entrar no sistema</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+</body>
+
+</html>

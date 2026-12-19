@@ -1,0 +1,142 @@
+/* ===== Layout ===== */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.profile-forms {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ===== Card ===== */
+.profile-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(145deg, rgba(22, 45, 72, 0.76), rgba(10, 25, 44, 0.76));
+    border: 1px solid var(--border-dark);
+    box-shadow: 0 16px 30px -28px rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.profile-card h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-on-dark);
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* ===== Avatar ===== */
+.avatar-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-display {
+    inline-size: 160px;
+    block-size: 160px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 3px solid rgba(56, 189, 248, 0.3);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.07), 0 16px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+.avatar-display img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-placeholder {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--brand-accent);
+    letter-spacing: -0.03em;
+}
+
+.avatar-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.avatar-actions .btn-primary,
+.avatar-actions .btn-ghost {
+    min-block-size: 42px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+}
+
+/* ===== Forms ===== */
+.profile-card .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-block-end: 1rem;
+}
+
+.profile-card .field:last-of-type {
+    margin-block-end: 1.25rem;
+}
+
+.profile-card .field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-on-dark);
+}
+
+.required-mark {
+    color: var(--color-danger);
+}
+
+.profile-card .input-dark[readonly],
+.profile-card .input-dark:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.profile-card .btn-primary {
+    min-block-size: 46px;
+    font-size: 0.95rem;
+    align-self: flex-start;
+    min-inline-size: 200px;
+}
+
+.hint-inline {
+    font-size: 0.75rem;
+    color: var(--text-on-dark-muted);
+    margin: 0.25rem 0 0;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card .btn-primary {
+        inline-size: 100%;
+        min-inline-size: 0;
+    }
+
+    .avatar-actions {
+        flex-direction: column;
+    }
+
+    .avatar-actions .btn-primary,
+    .avatar-actions .btn-ghost {
+        inline-size: 100%;
+    }
+}

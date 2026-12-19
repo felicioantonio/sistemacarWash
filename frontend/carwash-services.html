@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Serviços</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+    <link rel="stylesheet" href="css/carwash-services.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">
+                / <a href="my-carwashes.html" class="breadcrumb-link">Meus CarWashes</a>
+                / <span id="cw-name-breadcrumb">…</span>
+                / Serviços
+            </span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Serviços de <span id="cw-name-title">…</span></h1>
+                <p id="services-total" class="page-subtitle">A carregar…</p>
+            </div>
+            <button id="btn-new-service" class="btn-primary" type="button">
+                + Novo Serviço
+            </button>
+        </header>
+
+        <section id="services-grid" class="cw-grid" aria-label="Lista de Serviços">
+            <div class="cw-empty">A carregar…</div>
+        </section>
+
+    </main>
+
+    <!-- ===== MODAL criar/editar Serviço ===== -->
+    <div id="service-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <header class="modal-header">
+                <h2 id="modal-title">Novo Serviço</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+            </header>
+
+            <form id="service-form" novalidate>
+                <div class="modal-body">
+
+                    <div class="field">
+                        <label for="svc-nome">Nome *</label>
+                        <input class="input-dark" type="text" id="svc-nome" name="nome" required minlength="2"
+                            maxlength="100" placeholder="Ex.: Lavagem simples">
+                    </div>
+
+                    <div class="field">
+                        <label for="svc-descricao">Descrição</label>
+                        <textarea class="input-dark" id="svc-descricao" name="descricao" rows="3" maxlength="500"
+                            placeholder="Descreva o serviço…"></textarea>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="svc-preco">Preço (MZN) *</label>
+                            <input class="input-dark" type="number" id="svc-preco" name="preco" required step="0.01"
+                                min="0.01" placeholder="500.00">
+                        </div>
+                        <div class="field">
+                            <label for="svc-duracao">Duração (minutos) *</label>
+                            <input class="input-dark" type="number" id="svc-duracao" name="duracaoMinutos" required
+                                min="1" placeholder="30">
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                    <button type="submit" class="btn-primary" id="modal-submit">Criar</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/carwash-services.js"></script>
+</body>
+
+</html>

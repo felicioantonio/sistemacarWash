@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Painel</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <span class="app-brand-dot" aria-hidden="true"></span>
+            <strong>SmartWash</strong>
+        </div>
+
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="welcome-card">
+            <h1 id="welcome-title">Bem-vindo!</h1>
+            <p id="welcome-subtitle" class="welcome-subtitle">…</p>
+        </section>
+
+        <section class="modules-grid" id="modules-grid">
+            <!-- Os módulos são preenchidos pelo dashboard.js consoante as roles -->
+        </section>
+    </main>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>

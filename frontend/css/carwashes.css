@@ -1,0 +1,75 @@
+/* ===== Filtros ===== */
+.filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.filter-search {
+    flex: 1 1 280px;
+}
+
+/* ===== Card do CarWash (visão do cliente) ===== */
+.cw-card--client {
+    cursor: default;
+}
+
+.cw-card--client:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateY(-2px);
+}
+
+/* ===== Botão "Ver detalhes" no footer ===== */
+.cw-card-footer--client {
+    justify-content: flex-end;
+}
+
+.cw-card-footer--client .btn-primary {
+    min-block-size: 38px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* ===== Preço dos serviços (preview no card) ===== */
+.cw-services-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-block-start: 0.25rem;
+}
+
+.cw-service-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--brand-accent);
+    white-space: nowrap;
+}
+
+/* ===== Placeholder de foto sem imagem ===== */
+.cw-card-photo--empty {
+    font-size: 0.8rem;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 640px) {
+    .filters-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #btn-clear-search {
+        inline-size: 100%;
+    }
+}

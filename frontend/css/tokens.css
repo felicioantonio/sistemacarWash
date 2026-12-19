@@ -1,0 +1,43 @@
+:root {
+    /* ===== Fundos ===== */
+    --bg-obsidian: #07111f;
+    --bg-navy: #0d1b2d;
+    --bg-surface: #ffffff;
+    --bg-input: #f6f9fc;
+
+    /* ===== Marca (azul elétrico) ===== */
+    --brand-primary: #0ea5e9;
+    --brand-primary-strong: #0369a1;
+    --brand-accent: #67e8f9;
+    --brand-gradient: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 48%, #2563eb 100%);
+
+    /* ===== Texto ===== */
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-on-dark: #f8fafc;
+    --text-on-dark-muted: #cbd5e1;
+
+    /* ===== Bordas ===== */
+    --border-light: #d7e0eb;
+
+    /* ===== Estados ===== */
+    --color-danger: #dc2626;
+    --color-success: #15803d;
+
+    /* ===== Tamanhos ===== */
+    --radius-sm: 0.65rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 1.875rem;
+
+    /* ===== Sombras ===== */
+    --shadow-card: 0 24px 54px -18px rgba(2, 12, 27, 0.55);
+    --shadow-focus: 0 0 0 4px rgba(14, 165, 233, 0.22);
+    --surface-dark: rgba(15, 31, 51, 0.72);
+    --surface-dark-strong: rgba(17, 37, 60, 0.9);
+    --border-dark: rgba(148, 163, 184, 0.18);
+
+    /* ===== Fonte ===== */
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}

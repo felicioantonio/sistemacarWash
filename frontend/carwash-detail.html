@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Detalhes do CarWash</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+    <link rel="stylesheet" href="css/carwash-detail.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">
+                / <a href="carwashes.html" class="breadcrumb-link">CarWashes</a>
+                / <span id="cw-name-breadcrumb">…</span>
+            </span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <button id="btn-back" class="btn-ghost btn-back" type="button">
+            ← Voltar à lista
+        </button>
+
+        <section id="cw-content" class="cw-detail" hidden>
+
+            <div class="cw-detail-hero" id="cw-hero">
+                <!-- foto grande ou placeholder -->
+            </div>
+
+            <div class="cw-detail-main">
+
+                <header class="cw-detail-header">
+                    <div>
+                        <h1 id="cw-title">…</h1>
+                        <p id="cw-address" class="cw-detail-address">…</p>
+                    </div>
+                    <span id="cw-status" class="status">…</span>
+                </header>
+
+                <section class="cw-detail-info">
+                    <div class="info-item">
+                        <span class="info-icon">🕒</span>
+                        <div>
+                            <span class="info-label">Horário</span>
+                            <strong id="cw-hours">…</strong>
+                        </div>
+                    </div>
+
+                    <div class="info-item" id="info-phone" hidden>
+                        <span class="info-icon">📞</span>
+                        <div>
+                            <span class="info-label">Telefone</span>
+                            <strong id="cw-phone">…</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cw-detail-desc" id="cw-desc-section" hidden>
+                    <h2>Sobre</h2>
+                    <p id="cw-descricao">…</p>
+                </section>
+
+            </div>
+
+            <section class="cw-services-section">
+                <header class="section-header">
+                    <h2>Serviços disponíveis</h2>
+                    <span id="services-count" class="section-count">…</span>
+                </header>
+
+                <div id="services-list" class="services-list">
+                    <div class="services-empty">A carregar…</div>
+                </div>
+            </section>
+
+        </section>
+
+        <div id="cw-error" class="cw-error" hidden>
+            <p>Não foi possível carregar este CarWash.</p>
+            <button class="btn-primary" onclick="window.location.href='carwashes.html'">
+                Voltar à lista
+            </button>
+        </div>
+
+    </main>
+
+    <script type="module" src="js/carwash-detail.js"></script>
+</body>
+
+</html>

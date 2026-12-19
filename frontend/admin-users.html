@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Gestão de Utilizadores</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin-users.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">/ Utilizadores</span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Utilizadores</h1>
+                <p id="users-total" class="page-subtitle">A carregar…</p>
+            </div>
+            <button id="btn-new-user" class="btn-primary" type="button">
+                + Novo utilizador
+            </button>
+        </header>
+
+        <section class="filters-bar" aria-label="Filtros">
+            <div class="filter-search">
+                <input type="search" id="filter-search" class="input-dark" placeholder="Pesquisar por nome ou e-mail…"
+                    aria-label="Pesquisar utilizadores">
+            </div>
+
+            <select id="filter-role" class="input-dark" aria-label="Filtrar por role">
+                <option value="">Todas as roles</option>
+                <option value="ADMIN">Administrador</option>
+                <option value="PROPRIETARIO">Proprietário</option>
+                <option value="FUNCIONARIO">Funcionário</option>
+                <option value="CLIENTE">Cliente</option>
+            </select>
+
+            <select id="filter-ativo" class="input-dark" aria-label="Filtrar por estado">
+                <option value="">Todos os estados</option>
+                <option value="true">Ativos</option>
+                <option value="false">Inativos</option>
+            </select>
+
+            <button id="btn-clear-filters" class="btn-ghost" type="button">Limpar</button>
+        </section>
+
+        <section class="table-wrap" aria-label="Lista de utilizadores">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Utilizador</th>
+                        <th>Telefone</th>
+                        <th>Roles</th>
+                        <th>Estado</th>
+                        <th>Registo</th>
+                        <th class="actions-col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    <tr>
+                        <td colspan="6" class="table-empty">A carregar…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <nav class="pagination" aria-label="Paginação">
+            <button id="btn-prev" class="btn-ghost" type="button" disabled>← Anterior</button>
+            <span id="pagination-info" class="pagination-info">Página 1 de 1</span>
+            <button id="btn-next" class="btn-ghost" type="button" disabled>Próxima →</button>
+        </nav>
+
+    </main>
+
+    <!-- ===== MODAL criar/editar utilizador ===== -->
+    <div id="user-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <header class="modal-header">
+                <h2 id="modal-title">Novo utilizador</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+            </header>
+
+            <form id="user-form" novalidate>
+                <div class="modal-body">
+
+                    <div class="field">
+                        <label for="modal-nome">Nome completo *</label>
+                        <input class="input-dark" type="text" id="modal-nome" name="nome" required minlength="2"
+                            maxlength="150" placeholder="Ex.: Maria Silva">
+                    </div>
+
+                    <div class="field">
+                        <label for="modal-email">E-mail *</label>
+                        <input class="input-dark" type="email" id="modal-email" name="email" required
+                            placeholder="exemplo@email.com">
+                    </div>
+
+                    <div class="field">
+                        <label for="modal-telefone">Telefone</label>
+                        <input class="input-dark" type="tel" id="modal-telefone" name="telefone" maxlength="30"
+                            placeholder="+258 84 000 0000">
+                    </div>
+
+                    <div class="field" id="modal-senha-field">
+                        <label for="modal-senha">Palavra-passe *</label>
+                        <input class="input-dark" type="password" id="modal-senha" name="senha" minlength="6"
+                            maxlength="100" placeholder="Mínimo 6 caracteres">
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Roles *</legend>
+                        <div class="roles-checkboxes">
+                            <label><input type="checkbox" name="roles" value="ADMIN"> Administrador</label>
+                            <label><input type="checkbox" name="roles" value="PROPRIETARIO"> Proprietário</label>
+                            <label><input type="checkbox" name="roles" value="FUNCIONARIO"> Funcionário</label>
+                            <label><input type="checkbox" name="roles" value="CLIENTE"> Cliente</label>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                    <button type="submit" class="btn-primary" id="modal-submit">Criar</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin-users.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Meus Agendamentos</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+    <link rel="stylesheet" href="css/my-appointments.css">
+</head>
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">/ Meus Agendamentos</span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Meus Agendamentos</h1>
+                <p id="appt-total" class="page-subtitle">A carregar…</p>
+            </div>
+            <a href="carwashes.html" class="btn-primary">+ Novo agendamento</a>
+        </header>
+
+        <!-- Filtros por status -->
+        <section class="status-tabs" aria-label="Filtrar por estado">
+            <button type="button" class="status-tab" data-status="">Todos</button>
+            <button type="button" class="status-tab" data-status="PENDENTE">Pendentes</button>
+            <button type="button" class="status-tab" data-status="ACEITE">Aceites</button>
+            <button type="button" class="status-tab" data-status="CONCLUIDO">Concluídos</button>
+            <button type="button" class="status-tab" data-status="CANCELADO">Cancelados</button>
+            <button type="button" class="status-tab" data-status="REJEITADO">Rejeitados</button>
+        </section>
+
+        <section id="appt-list" class="appt-list" aria-label="Lista de agendamentos">
+            <div class="cw-empty">A carregar…</div>
+        </section>
+
+        <nav class="pagination" aria-label="Paginação">
+            <button id="btn-prev" class="btn-ghost" type="button" disabled>← Anterior</button>
+            <span id="pagination-info" class="pagination-info">Página 1 de 1</span>
+            <button id="btn-next" class="btn-ghost" type="button" disabled>Próxima →</button>
+        </nav>
+
+    </main>
+
+    <script type="module" src="js/my-appointments.js"></script>
+</body>
+</html>

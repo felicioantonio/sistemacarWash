@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Meus CarWashes</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+</head>
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">/ Meus CarWashes</span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Meus CarWashes</h1>
+                <p id="cw-total" class="page-subtitle">A carregar…</p>
+            </div>
+            <button id="btn-new-cw" class="btn-primary" type="button">
+                + Novo CarWash
+            </button>
+        </header>
+
+        <section id="cw-grid" class="cw-grid" aria-label="Lista de CarWashes">
+            <div class="cw-empty">A carregar…</div>
+        </section>
+
+        <nav class="pagination" aria-label="Paginação">
+            <button id="btn-prev" class="btn-ghost" type="button" disabled>← Anterior</button>
+            <span id="pagination-info" class="pagination-info">Página 1 de 1</span>
+            <button id="btn-next" class="btn-ghost" type="button" disabled>Próxima →</button>
+        </nav>
+
+    </main>
+
+    <!-- ===== MODAL criar/editar CarWash ===== -->
+    <div id="cw-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <header class="modal-header">
+                <h2 id="modal-title">Novo CarWash</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+            </header>
+
+            <form id="cw-form" novalidate>
+                <div class="modal-body">
+
+                    <div class="field">
+                        <label for="cw-nome">Nome *</label>
+                        <input class="input-dark" type="text" id="cw-nome" name="nome"
+                               required minlength="2" maxlength="150"
+                               placeholder="Ex.: Lava Rápido Central">
+                    </div>
+
+                    <div class="field">
+                        <label for="cw-endereco">Endereço *</label>
+                        <input class="input-dark" type="text" id="cw-endereco" name="endereco"
+                               required maxlength="255"
+                               placeholder="Ex.: Av. 24 de Julho, 123">
+                    </div>
+
+                    <div class="field">
+                        <label for="cw-telefone">Telefone</label>
+                        <input class="input-dark" type="tel" id="cw-telefone" name="telefone"
+                               maxlength="30" placeholder="+258 84 000 0000">
+                    </div>
+
+                    <div class="field">
+                        <label for="cw-descricao">Descrição</label>
+                        <textarea class="input-dark" id="cw-descricao" name="descricao"
+                                  rows="3" maxlength="1000"
+                                  placeholder="Descreva o seu estabelecimento…"></textarea>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="cw-hora-abertura">Hora de abertura *</label>
+                            <input class="input-dark" type="time" id="cw-hora-abertura"
+                                   name="horaAbertura" required>
+                        </div>
+                        <div class="field">
+                            <label for="cw-hora-fecho">Hora de fecho *</label>
+                            <input class="input-dark" type="time" id="cw-hora-fecho"
+                                   name="horaFecho" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                    <button type="submit" class="btn-primary" id="modal-submit">Criar</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+        <!-- ===== MODAL foto do CarWash ===== -->
+        <div id="photo-modal" class="modal" hidden>
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+                <header class="modal-header">
+                    <h2 id="photo-modal-title">Foto do CarWash</h2>
+                    <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+                </header>
+        
+                <form id="photo-form" novalidate>
+                    <div class="modal-body">
+        
+                        <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+                            <img id="photo-preview" class="photo-preview" alt="Pré-visualização da foto">
+                        </div>
+        
+                        <div class="field">
+                            <label for="photo-file">Escolher imagem *</label>
+                            <input class="input-dark" type="file" id="photo-file" name="file"
+                                accept="image/jpeg,image/png,image/webp" required>
+                            <p class="hint-inline">
+                                Formatos aceites: JPG, PNG ou WebP. Tamanho máximo: 5 MB.
+                            </p>
+                        </div>
+        
+                        <div class="field" id="photo-current-wrap" hidden>
+                            <button type="button" class="btn-ghost" id="btn-remove-photo">
+                                🗑 Remover foto atual
+                            </button>
+                        </div>
+        
+                    </div>
+        
+                    <footer class="modal-footer">
+                        <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary" id="photo-submit">Guardar foto</button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+
+    <script type="module" src="js/my-carwashes.js"></script>
+</body>
+</html>
