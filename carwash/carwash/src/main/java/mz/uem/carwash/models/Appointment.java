@@ -118,4 +118,8 @@ public class Appointment {
     public void setDataCriacao(LocalDateTime dataCriacao) {
         this.dataCriacao = dataCriacao;
     }
+
+    public boolean isConcluido() {
+        return status == AppointmentStatus.CONCLUIDO;
+    }
 }

@@ -18,10 +18,16 @@ if (!currentUser || !hasRole('CLIENTE')) {
 const state = {
     page: 0,
     size: 10,
-    status: '',         // '' = todos
+    status: '',
     totalPages: 0,
     totalElements: 0,
     appointments: [],
+    // review
+    currentReviewAppointmentId: null,
+    selectedRating: 0,
+    // pay
+    currentPayAppointmentId: null,
+    currentPayData: null,
 };
 
 /* ============ INIT ============ */
@@ -32,22 +38,41 @@ function init() {
     document.getElementById('user-greeting').textContent = `Olá, ${currentUser.nome}`;
     document.getElementById('user-role').textContent = 'Cliente';
 
-    // Tabs de status
     document.querySelectorAll('.status-tab').forEach(tab => {
         tab.addEventListener('click', () => handleStatusTab(tab));
     });
 
-    // Paginação
     document.getElementById('btn-prev')
         .addEventListener('click', () => loadAppointments(state.page - 1));
     document.getElementById('btn-next')
         .addEventListener('click', () => loadAppointments(state.page + 1));
 
-    // Ações nos cards (delegação)
     document.getElementById('appt-list')
         .addEventListener('click', handleCardAction);
 
-    // Logout
+    // Modal de review
+    document.getElementById('review-modal')
+        .addEventListener('click', handleReviewModalClick);
+    document.getElementById('review-form')
+        .addEventListener('submit', handleReviewSubmit);
+    document.querySelectorAll('.rating-star').forEach(star => {
+        star.addEventListener('click', handleStarClick);
+    });
+
+    // Modal de pagamento
+    document.getElementById('pay-modal')
+        .addEventListener('click', handlePayModalClick);
+    document.getElementById('pay-form')
+        .addEventListener('submit', handlePaySubmit);
+
+    // Escape fecha o modal aberto
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (!document.getElementById('review-modal').hidden) closeReviewModal();
+            if (!document.getElementById('pay-modal').hidden) closePayModal();
+        }
+    });
+
     document.getElementById('logout-btn')
         .addEventListener('click', () => {
             clearAuth();
@@ -55,11 +80,10 @@ function init() {
             setTimeout(() => window.location.replace('login.html'), 800);
         });
 
-    // Carrega a primeira página
     loadAppointments(0);
 }
 
-/* ============ FILTRO POR STATUS ============ */
+/* ============ FILTRO ============ */
 
 function handleStatusTab(tab) {
     document.querySelectorAll('.status-tab')
@@ -127,7 +151,48 @@ function renderList(appointments) {
 
 function renderCard(a) {
     const statusLabel = formatStatus(a.status);
-    const canCancel = a.status === 'PENDENTE' || a.status === 'ACEITE';
+    const isAceite = a.status === 'ACEITE';
+    const isConcluido = a.status === 'CONCLUIDO';
+
+    let footer = '';
+
+    if (isConcluido) {
+        footer = `
+            <button class="btn-action btn-review"
+                    data-action="review" data-id="${a.id}"
+                    title="Avaliar este serviço">
+                ⭐ Avaliar
+            </button>
+        `;
+    } else if (isAceite) {
+        footer = `
+            <button class="btn-action btn-pay"
+                    data-action="pay" data-id="${a.id}"
+                    data-valor="${a.servico.preco}"
+                    data-carwash="${escapeHtml(a.carwash.nome)}"
+                    data-servico="${escapeHtml(a.servico.nome)}"
+                    title="Pagar este agendamento">
+                💳 Pagar
+            </button>
+            <button class="btn-cancel"
+                    data-action="cancel"
+                    data-id="${a.id}"
+                    data-carwash="${escapeHtml(a.carwash.nome)}"
+                    data-datetime="${escapeHtml(formatDateTime(a.dataHora))}">
+                ✕ Cancelar
+            </button>
+        `;
+    } else if (a.status === 'PENDENTE') {
+        footer = `
+            <button class="btn-cancel"
+                    data-action="cancel"
+                    data-id="${a.id}"
+                    data-carwash="${escapeHtml(a.carwash.nome)}"
+                    data-datetime="${escapeHtml(formatDateTime(a.dataHora))}">
+                ✕ Cancelar
+            </button>
+        `;
+    }
 
     return `
         <article class="appt-card">
@@ -172,17 +237,7 @@ function renderCard(a) {
                 </div>
             ` : ''}
 
-            <footer class="appt-card-footer">
-                <button class="btn-cancel"
-                        data-action="cancel"
-                        data-id="${a.id}"
-                        data-carwash="${escapeHtml(a.carwash.nome)}"
-                        data-datetime="${escapeHtml(formatDateTime(a.dataHora))}"
-                        ${canCancel ? '' : 'disabled'}
-                        title="${canCancel ? 'Cancelar agendamento' : 'Este agendamento já não pode ser cancelado'}">
-                    ${canCancel ? '✕ Cancelar' : 'Não cancelável'}
-                </button>
-            </footer>
+            ${footer ? `<footer class="appt-card-footer">${footer}</footer>` : ''}
         </article>
     `;
 }
@@ -207,22 +262,29 @@ function renderPagination() {
 function renderTotal() {
     const el = document.getElementById('appt-total');
     const n = state.totalElements;
-    el.textContent = n === 1
-        ? '1 agendamento'
-        : `${n} agendamentos`;
+    el.textContent = n === 1 ? '1 agendamento' : `${n} agendamentos`;
 }
 
 /* ============ AÇÕES ============ */
 
 function handleCardAction(event) {
-    const btn = event.target.closest('button[data-action="cancel"]');
+    const btn = event.target.closest('button[data-action]');
     if (!btn || btn.disabled) return;
 
+    const action = btn.dataset.action;
     const id = btn.dataset.id;
-    const carwash = btn.dataset.carwash;
-    const datetime = btn.dataset.datetime;
 
-    handleCancel(id, carwash, datetime);
+    if (action === 'cancel') {
+        handleCancel(id, btn.dataset.carwash, btn.dataset.datetime);
+    } else if (action === 'review') {
+        openReviewModal(id);
+    } else if (action === 'pay') {
+        openPayModal(id, {
+            valor: btn.dataset.valor,
+            carwash: btn.dataset.carwash,
+            servico: btn.dataset.servico,
+        });
+    }
 }
 
 async function handleCancel(id, carwash, datetime) {
@@ -237,6 +299,177 @@ async function handleCancel(id, carwash, datetime) {
         loadAppointments(state.page);
     } catch (err) {
         showToast(err.message, 'error');
+    }
+}
+
+/* ============ REVIEW ============ */
+
+async function openReviewModal(appointmentId) {
+    state.currentReviewAppointmentId = appointmentId;
+    state.selectedRating = 0;
+
+    document.getElementById('review-modal').hidden = false;
+    document.getElementById('review-form').hidden = true;
+    document.getElementById('review-existing').hidden = true;
+
+    try {
+        const review = await apiFetch(`/appointments/${appointmentId}/review`);
+        showExistingReview(review);
+    } catch (err) {
+        showReviewForm();
+    }
+}
+
+function showReviewForm() {
+    document.getElementById('review-modal-title').textContent = 'Avaliar serviço';
+    document.getElementById('review-form').hidden = false;
+    document.getElementById('review-existing').hidden = true;
+    document.getElementById('review-comentario').value = '';
+    updateStarsDisplay();
+}
+
+function showExistingReview(review) {
+    document.getElementById('review-modal-title').textContent = 'A sua avaliação';
+    document.getElementById('review-form').hidden = true;
+    document.getElementById('review-existing').hidden = false;
+
+    renderStars(document.getElementById('existing-stars'), review.nota);
+    document.getElementById('existing-comentario').textContent =
+        review.comentario || '(sem comentário)';
+
+    if (review.respostaDono) {
+        document.getElementById('existing-reply').hidden = false;
+        document.getElementById('existing-reply-text').textContent = review.respostaDono;
+    } else {
+        document.getElementById('existing-reply').hidden = true;
+    }
+}
+
+function renderStars(container, rating) {
+    container.innerHTML = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+}
+
+function handleStarClick(event) {
+    const star = event.target.closest('.rating-star');
+    if (!star) return;
+
+    state.selectedRating = parseInt(star.dataset.value, 10);
+    updateStarsDisplay();
+}
+
+function updateStarsDisplay() {
+    document.querySelectorAll('.rating-star').forEach(s => {
+        const val = parseInt(s.dataset.value, 10);
+        s.classList.toggle('rating-star--filled', val <= state.selectedRating);
+    });
+
+    const hint = document.getElementById('rating-hint');
+    if (state.selectedRating === 0) hint.textContent = 'Escolha de 1 a 5 estrelas';
+    else if (state.selectedRating === 1) hint.textContent = 'Muito mau';
+    else if (state.selectedRating === 2) hint.textContent = 'Mau';
+    else if (state.selectedRating === 3) hint.textContent = 'Razoável';
+    else if (state.selectedRating === 4) hint.textContent = 'Bom';
+    else hint.textContent = 'Excelente';
+}
+
+function closeReviewModal() {
+    document.getElementById('review-modal').hidden = true;
+    state.currentReviewAppointmentId = null;
+    state.selectedRating = 0;
+}
+
+function handleReviewModalClick(event) {
+    if (event.target.dataset.closeModal !== undefined) {
+        closeReviewModal();
+    }
+}
+
+async function handleReviewSubmit(event) {
+    event.preventDefault();
+
+    if (state.selectedRating === 0) {
+        showToast('Escolha uma classificação (1-5 estrelas)', 'error');
+        return;
+    }
+
+    const submitBtn = document.getElementById('review-submit');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'A enviar...';
+
+    const comentario = document.getElementById('review-comentario').value.trim();
+
+    try {
+        await apiFetch(`/appointments/${state.currentReviewAppointmentId}/review`, {
+            method: 'POST',
+            body: JSON.stringify({
+                nota: state.selectedRating,
+                comentario: comentario || null,
+            }),
+        });
+
+        showToast('Avaliação enviada. Obrigado!', 'success');
+        closeReviewModal();
+    } catch (err) {
+        showToast(err.message, 'error');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+}
+
+/* ============ PAY ============ */
+
+function openPayModal(appointmentId, data) {
+    state.currentPayAppointmentId = appointmentId;
+    state.currentPayData = data;
+
+    document.getElementById('pay-summary').innerHTML = `
+        <div><strong>CarWash:</strong> ${escapeHtml(data.carwash)}</div>
+        <div><strong>Serviço:</strong> ${escapeHtml(data.servico)}</div>
+        <div class="pay-summary-valor"><strong>Valor:</strong> ${formatPreco(data.valor)}</div>
+    `;
+
+    document.getElementById('pay-metodo').value = 'MPESA';
+    document.getElementById('pay-modal').hidden = false;
+}
+
+function closePayModal() {
+    document.getElementById('pay-modal').hidden = true;
+    state.currentPayAppointmentId = null;
+    state.currentPayData = null;
+}
+
+function handlePayModalClick(event) {
+    if (event.target.dataset.closeModal !== undefined) {
+        closePayModal();
+    }
+}
+
+async function handlePaySubmit(event) {
+    event.preventDefault();
+
+    const submitBtn = document.getElementById('pay-submit');
+    const metodo = document.getElementById('pay-metodo').value;
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'A processar...';
+
+    try {
+        const payment = await apiFetch(`/appointments/${state.currentPayAppointmentId}/pay`, {
+            method: 'POST',
+            body: JSON.stringify({ metodo }),
+        });
+
+        showToast(`Pagamento confirmado. Ref: ${payment.referencia}`, 'success');
+        closePayModal();
+        loadAppointments(state.page);
+    } catch (err) {
+        showToast(err.message, 'error');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
     }
 }
 
@@ -255,14 +488,8 @@ function formatStatus(status) {
 
 function formatTime(t) {
     if (!t) return '';
-    // Se for "HH:mm:ss" → "HH:mm"
-    if (t.includes(':')) {
-        return t.substring(0, 5);
-    }
-    // Se for ISO "2026-12-20T10:30:00" → "10:30"
-    if (t.includes('T')) {
-        return t.split('T')[1].substring(0, 5);
-    }
+    if (t.includes(':')) return t.substring(0, 5);
+    if (t.includes('T')) return t.split('T')[1].substring(0, 5);
     return t;
 }
 

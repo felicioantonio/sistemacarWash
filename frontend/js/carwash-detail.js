@@ -38,11 +38,12 @@ async function init() {
             setTimeout(() => window.location.replace('login.html'), 800);
         });
 
-    // Carrega o carwash + serviços em paralelo
     try {
         await Promise.all([
             loadCarwash(),
             loadServices(),
+            loadRating(),
+            loadReviews(),
         ]);
     } catch (err) {
         showError(err.message);
@@ -56,7 +57,6 @@ async function loadCarwash() {
 
     document.getElementById('cw-name-breadcrumb').textContent = cw.nome;
 
-    // Hero (foto ou placeholder)
     const hero = document.getElementById('cw-hero');
     if (cw.fotoUrl) {
         hero.innerHTML = `<img src="http://localhost:8080${cw.fotoUrl}"
@@ -66,32 +66,26 @@ async function loadCarwash() {
         hero.innerHTML = 'Sem foto';
     }
 
-    // Título + endereço
     document.getElementById('cw-title').textContent = cw.nome;
     document.getElementById('cw-address').textContent = cw.endereco;
 
-    // Status
     const statusEl = document.getElementById('cw-status');
     statusEl.textContent = cw.ativo ? 'Ativo' : 'Inativo';
     statusEl.classList.add(cw.ativo ? 'status--active' : 'status--inactive');
 
-    // Horário
     document.getElementById('cw-hours').textContent =
         `${formatTime(cw.horaAbertura)} — ${formatTime(cw.horaFecho)}`;
 
-    // Telefone (se existir)
     if (cw.telefone) {
         document.getElementById('cw-phone').textContent = cw.telefone;
         document.getElementById('info-phone').hidden = false;
     }
 
-    // Descrição (se existir)
     if (cw.descricao) {
         document.getElementById('cw-descricao').textContent = cw.descricao;
         document.getElementById('cw-desc-section').hidden = false;
     }
 
-    // Mostra o conteúdo
     document.getElementById('cw-content').hidden = false;
 }
 
@@ -118,8 +112,6 @@ async function loadServices() {
         : `${services.length} serviços`;
 
     listEl.innerHTML = services.map(renderService).join('');
-
-    // Delegação de eventos: "Agendar" nos cards
     listEl.addEventListener('click', handleServiceAction);
 }
 
@@ -143,6 +135,77 @@ function renderService(s) {
     `;
 }
 
+/* ============ RATING ============ */
+
+async function loadRating() {
+    try {
+        const rating = await apiFetch(`/carwashes/${carwashId}/rating`);
+        if (rating.total === 0) return;
+
+        const el = document.getElementById('cw-rating');
+        el.hidden = false;
+
+        const rounded = Math.round(rating.media);
+        document.getElementById('cw-rating-stars').textContent =
+            '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+
+        document.getElementById('cw-rating-text').innerHTML =
+            `<strong>${rating.media.toFixed(1)}</strong> · ${rating.total} ${rating.total === 1 ? 'avaliação' : 'avaliações'}`;
+    } catch (err) {
+        // Silencioso
+    }
+}
+
+/* ============ REVIEWS ============ */
+
+async function loadReviews() {
+    try {
+        const data = await apiFetch(`/carwashes/${carwashId}/reviews?page=0&size=20`);
+        const listEl = document.getElementById('cw-reviews-list');
+        const countEl = document.getElementById('reviews-count');
+
+        if (data.content.length === 0) {
+            listEl.innerHTML = '<div class="services-empty">Ainda não há avaliações.</div>';
+            countEl.textContent = '';
+            return;
+        }
+
+        countEl.textContent = data.totalElements === 1
+            ? '1 avaliação'
+            : `${data.totalElements} avaliações`;
+
+        listEl.innerHTML = data.content.map(renderReview).join('');
+    } catch (err) {
+        // Silencioso
+    }
+}
+
+function renderReview(r) {
+    const stars = '★'.repeat(r.nota) + '☆'.repeat(5 - r.nota);
+
+    return `
+        <article class="review-card">
+            <header class="review-header">
+                <span class="review-author">${escapeHtml(r.cliente.nome)}</span>
+                <span class="review-date">${formatDate(r.dataCriacao)}</span>
+            </header>
+
+            <div class="reviews-stars">${stars}</div>
+
+            ${r.comentario ? `
+                <p class="review-view-comentario">"${escapeHtml(r.comentario)}"</p>
+            ` : ''}
+
+            ${r.respostaDono ? `
+                <div class="reply-box">
+                    <p class="reply-box-label">Resposta do CarWash</p>
+                    <p class="reply-box-text">${escapeHtml(r.respostaDono)}</p>
+                </div>
+            ` : ''}
+        </article>
+    `;
+}
+
 /* ============ AÇÕES ============ */
 
 function handleServiceAction(event) {
@@ -151,7 +214,6 @@ function handleServiceAction(event) {
 
     const serviceId = btn.dataset.serviceId;
 
-    // Navega para a página de agendamento com o carwashId e serviceId na URL
     window.location.href = `appointment-new.html?carwashId=${carwashId}&serviceId=${serviceId}`;
 }
 
@@ -176,6 +238,13 @@ function getRoleLabel(roles) {
 function formatTime(t) {
     if (!t) return '—';
     return t.length >= 5 ? t.substring(0, 5) : t;
+}
+
+function formatDate(iso) {
+    if (!iso) return '';
+    const [datePart] = iso.split('T');
+    const [yyyy, mm, dd] = datePart.split('-');
+    return `${dd}/${mm}/${yyyy}`;
 }
 
 function formatPreco(preco) {

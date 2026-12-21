@@ -40,9 +40,7 @@
 
         <section id="cw-content" class="cw-detail" hidden>
 
-            <div class="cw-detail-hero" id="cw-hero">
-                <!-- foto grande ou placeholder -->
-            </div>
+            <div class="cw-detail-hero" id="cw-hero"></div>
 
             <div class="cw-detail-main">
 
@@ -50,6 +48,10 @@
                     <div>
                         <h1 id="cw-title">…</h1>
                         <p id="cw-address" class="cw-detail-address">…</p>
+                        <div id="cw-rating" class="cw-rating" hidden>
+                            <span class="cw-rating-stars" id="cw-rating-stars">…</span>
+                            <span class="cw-rating-text" id="cw-rating-text">…</span>
+                        </div>
                     </div>
                     <span id="cw-status" class="status">…</span>
                 </header>
@@ -86,6 +88,17 @@
                 </header>
 
                 <div id="services-list" class="services-list">
+                    <div class="services-empty">A carregar…</div>
+                </div>
+            </section>
+
+            <section class="cw-reviews-section">
+                <header class="section-header">
+                    <h2>Avaliações</h2>
+                    <span id="reviews-count" class="section-count"></span>
+                </header>
+
+                <div id="cw-reviews-list" class="cw-reviews-list">
                     <div class="services-empty">A carregar…</div>
                 </div>
             </section>

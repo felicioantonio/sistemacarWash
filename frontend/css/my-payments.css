@@ -1,0 +1,133 @@
+/* ===== Pagamento card ===== */
+.payment-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    transition: border-color 0.15s ease;
+}
+
+.payment-card:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.payment-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--text-on-dark);
+}
+
+.payment-ref {
+    display: block;
+    font-size: 0.75rem;
+    font-family: 'Courier New', monospace;
+    color: var(--text-on-dark-muted);
+    margin-block-start: 0.15rem;
+    letter-spacing: 0.05em;
+}
+
+.payment-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.payment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.payment-field-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-on-dark-muted);
+}
+
+.payment-field-value {
+    font-size: 0.95rem;
+    color: var(--text-on-dark);
+    font-weight: 500;
+}
+
+.payment-valor {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand-accent);
+}
+
+.payment-method {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.12);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-on-dark);
+}
+
+/* ===== Payment status badges ===== */
+.pay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.pay-badge::before {
+    content: '';
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 999px;
+}
+
+.pay-badge--PAGO {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
+.pay-badge--PAGO::before {
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.pay-badge--REEMBOLSADO {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.pay-badge--REEMBOLSADO::before {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 640px) {
+    .payment-header {
+        flex-direction: column;
+    }
+
+    .payment-body {
+        grid-template-columns: 1fr;
+    }
+}

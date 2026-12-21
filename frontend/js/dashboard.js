@@ -135,6 +135,13 @@ function getModulesForUser(roles) {
                 statusLabel: 'Disponível',
                 href: 'appointments-manage.html',
             },
+            {
+                title: 'Avaliações',
+                description: 'Ver as avaliações dos seus CarWashes e responder aos clientes.',
+                status: 'available',
+                statusLabel: 'Disponível',
+                href: 'reviews-manage.html',
+            },
             getPerfilModule(),
         ];
     }
@@ -152,6 +159,7 @@ function getModulesForUser(roles) {
     }
 
     // CLIENTE (default)
+       
     return [
         {
             title: 'Pesquisar CarWash',
@@ -166,6 +174,13 @@ function getModulesForUser(roles) {
             status: 'available',
             statusLabel: 'Disponível',
             href: 'my-appointments.html',
+        },
+        {
+            title: 'Meus Pagamentos',
+            description: 'Histórico de pagamentos e reembolsos.',
+            status: 'available',
+            statusLabel: 'Disponível',
+            href: 'my-payments.html',
         },
         getPerfilModule(),
     ];

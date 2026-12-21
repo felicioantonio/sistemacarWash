@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="css/my-carwashes.css">
     <link rel="stylesheet" href="css/my-appointments.css">
 </head>
+
 <body class="dashboard-page">
 
     <header class="app-header">
@@ -37,7 +39,6 @@
             <a href="carwashes.html" class="btn-primary">+ Novo agendamento</a>
         </header>
 
-        <!-- Filtros por status -->
         <section class="status-tabs" aria-label="Filtrar por estado">
             <button type="button" class="status-tab" data-status="">Todos</button>
             <button type="button" class="status-tab" data-status="PENDENTE">Pendentes</button>
@@ -59,6 +60,101 @@
 
     </main>
 
+    <!-- ===== MODAL avaliação ===== -->
+    <div id="review-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+            <header class="modal-header">
+                <h2 id="review-modal-title">Avaliar serviço</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+            </header>
+
+            <form id="review-form" hidden>
+                <div class="modal-body">
+                    <div class="field">
+                        <label>Classificação <span class="required-mark">*</span></label>
+                        <div class="rating-input" id="rating-input" role="radiogroup" aria-label="Classificação">
+                            <button type="button" class="rating-star" data-value="1" aria-label="1 estrela">★</button>
+                            <button type="button" class="rating-star" data-value="2" aria-label="2 estrelas">★</button>
+                            <button type="button" class="rating-star" data-value="3" aria-label="3 estrelas">★</button>
+                            <button type="button" class="rating-star" data-value="4" aria-label="4 estrelas">★</button>
+                            <button type="button" class="rating-star" data-value="5" aria-label="5 estrelas">★</button>
+                        </div>
+                        <p class="hint-inline" id="rating-hint">Escolha de 1 a 5 estrelas</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="review-comentario">Comentário <small class="hint-inline">(opcional)</small></label>
+                        <textarea class="input-dark" id="review-comentario" rows="4" maxlength="1000"
+                            placeholder="Conte-nos como foi a sua experiência…"></textarea>
+                    </div>
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                    <button type="submit" class="btn-primary" id="review-submit">Enviar avaliação</button>
+                </footer>
+            </form>
+
+            <div id="review-existing" hidden>
+                <div class="modal-body">
+                    <div class="review-view-stars" id="existing-stars"></div>
+                    <p class="review-view-comentario" id="existing-comentario"></p>
+
+                    <div class="reply-box" id="existing-reply" hidden>
+                        <p class="reply-box-label">Resposta do dono:</p>
+                        <p class="reply-box-text" id="existing-reply-text"></p>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn-primary" data-close-modal>Fechar</button>
+                </footer>
+            </div>
+
+        </div>
+    </div>
+
+        <!-- ===== MODAL pagamento ===== -->
+        <div id="pay-modal" class="modal" hidden>
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+                <header class="modal-header">
+                    <h2 id="pay-modal-title">Pagar agendamento</h2>
+                    <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+                </header>
+        
+                <form id="pay-form" novalidate>
+                    <div class="modal-body">
+        
+                        <div class="pay-summary" id="pay-summary"></div>
+        
+                        <div class="field">
+                            <label for="pay-metodo">Método de pagamento *</label>
+                            <select class="input-dark" id="pay-metodo" required>
+                                <option value="MPESA">📱 M-Pesa</option>
+                                <option value="EMOLA">📱 e-Mola</option>
+                                <option value="CARD">💳 Cartão</option>
+                                <option value="SIMULADO">Simulado (testes)</option>
+                            </select>
+                            <p class="hint-inline">
+                                ⚠️ Este é um sistema de pagamento <strong>simulado</strong> —
+                                não há transferência real.
+                            </p>
+                        </div>
+        
+                    </div>
+        
+                    <footer class="modal-footer">
+                        <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                        <button type="submit" class="btn-primary" id="pay-submit">
+                            Confirmar pagamento
+                        </button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+
     <script type="module" src="js/my-appointments.js"></script>
 </body>
+
 </html>

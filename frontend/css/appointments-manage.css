@@ -1,125 +1,35 @@
-/* ===== Filtro por carwash ===== */
-.filters-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.filters-bar select.input-dark {
-    min-inline-size: 260px;
-    cursor: pointer;
-}
-
-/* ===== Contacto do cliente ===== */
-.client-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.8125rem;
-    color: var(--text-on-dark-muted);
-}
-
-.client-contact a {
-    color: var(--brand-accent);
-    text-decoration: none;
-}
-
-.client-contact a:hover {
-    text-decoration: underline;
-}
-
-/* ===== Botões de ação ===== */
-.appt-card-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    padding-block-start: 0.75rem;
-    border-block-start: 1px solid rgba(148, 163, 184, 0.12);
-    flex-wrap: wrap;
-}
-
-.btn-action {
-    padding: 0.55rem 1.1rem;
+/* ===== Contexto no modal de resposta ===== */
+.reply-context {
+    padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);
-    font-weight: 600;
+    background: rgba(148, 163, 184, 0.08);
+    margin-block-end: 1rem;
     font-size: 0.875rem;
-    cursor: pointer;
-    font-family: inherit;
-    border: 1.5px solid transparent;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    white-space: nowrap;
+    color: var(--text-on-dark-muted);
+    line-height: 1.5;
 }
 
-.btn-action:active:not(:disabled) {
-    transform: scale(0.97);
+.reply-context strong {
+    color: var(--text-on-dark);
 }
 
-.btn-action:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+/* ===== Stars no card ===== */
+.reviews-stars {
+    font-size: 1.35rem;
+    color: #f59e0b;
+    letter-spacing: 0.1em;
+    margin-block-end: 0.25rem;
 }
 
-/* Aceitar — verde */
-.btn-accept {
-    background: rgba(34, 197, 94, 0.15);
-    color: #86efac;
-    border-color: rgba(34, 197, 94, 0.4);
-}
-.btn-accept:hover:not(:disabled) {
-    background: rgba(34, 197, 94, 0.25);
-    color: #ffffff;
-    border-color: rgba(34, 197, 94, 0.6);
-}
-
-/* Rejeitar — vermelho */
-.btn-reject {
-    background: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
-    border-color: rgba(239, 68, 68, 0.4);
-}
-.btn-reject:hover:not(:disabled) {
-    background: rgba(239, 68, 68, 0.25);
-    color: #ffffff;
-    border-color: rgba(239, 68, 68, 0.6);
-}
-
-/* Concluir — azul */
-.btn-complete {
-    background: rgba(14, 165, 233, 0.15);
-    color: var(--brand-accent);
-    border-color: rgba(56, 189, 248, 0.4);
-}
-.btn-complete:hover:not(:disabled) {
-    background: rgba(14, 165, 233, 0.25);
-    color: #ffffff;
-    border-color: rgba(56, 189, 248, 0.6);
-}
-
-/* ===== Estado sem ações ===== */
-.no-actions {
-    padding: 0.5rem 0;
+.reviewer-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 0.8125rem;
     color: var(--text-on-dark-muted);
-    font-style: italic;
+    margin-block-end: 0.75rem;
 }
 
-/* ===== Responsivo ===== */
-@media (max-width: 640px) {
-    .filters-bar select.input-dark {
-        inline-size: 100%;
-        min-inline-size: 0;
-    }
-
-    .appt-card-footer {
-        flex-direction: column;
-    }
-
-    .btn-action {
-        inline-size: 100%;
-    }
+.reviewer-line strong {
+    color: var(--text-on-dark);
 }

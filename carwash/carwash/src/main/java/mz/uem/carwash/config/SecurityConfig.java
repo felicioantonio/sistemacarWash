@@ -48,6 +48,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH, "/api/appointments/*/reject").hasRole("PROPRIETARIO")
                         .requestMatchers(HttpMethod.PATCH, "/api/appointments/*/complete").hasRole("PROPRIETARIO")
 
+                        // Reviews
+                        .requestMatchers(HttpMethod.POST, "/api/appointments/*/review").hasRole("CLIENTE")
+                        .requestMatchers(HttpMethod.PATCH, "/api/reviews/*/reply").hasRole("PROPRIETARIO")
+                        .requestMatchers(HttpMethod.GET, "/api/reviews/manage").hasRole("PROPRIETARIO")
+
+                        // Payments
+                        .requestMatchers(HttpMethod.POST, "/api/appointments/*/pay").hasRole("CLIENTE")
+                        .requestMatchers(HttpMethod.GET, "/api/payments/my").hasRole("CLIENTE")
+                        .requestMatchers("/api/payments/**").authenticated()
+
                         // CarWash
                         .requestMatchers(HttpMethod.POST, "/api/carwashes/**").hasRole("PROPRIETARIO")
                         .requestMatchers(HttpMethod.PUT, "/api/carwashes/**").hasRole("PROPRIETARIO")
@@ -60,7 +70,7 @@ public class SecurityConfig {
 
         return http.build();
     }
-
+    
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();

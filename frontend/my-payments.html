@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Meus Pagamentos</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+    <link rel="stylesheet" href="css/my-appointments.css">
+    <link rel="stylesheet" href="css/my-payments.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">/ Meus Pagamentos</span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Meus Pagamentos</h1>
+                <p id="pay-total" class="page-subtitle">A carregar…</p>
+            </div>
+        </header>
+
+        <section id="pay-list" class="appt-list" aria-label="Lista de pagamentos">
+            <div class="cw-empty">A carregar…</div>
+        </section>
+
+        <nav class="pagination" aria-label="Paginação">
+            <button id="btn-prev" class="btn-ghost" type="button" disabled>← Anterior</button>
+            <span id="pagination-info" class="pagination-info">Página 1 de 1</span>
+            <button id="btn-next" class="btn-ghost" type="button" disabled>Próxima →</button>
+        </nav>
+
+    </main>
+
+    <script type="module" src="js/my-payments.js"></script>
+</body>
+
+</html>

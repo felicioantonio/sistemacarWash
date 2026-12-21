@@ -1,4 +1,4 @@
-/* ===== Breadcrumb link ===== */
+/* ===== Breadcrumb ===== */
 .breadcrumb-link {
     color: var(--brand-accent);
     text-decoration: none;
@@ -22,7 +22,7 @@
     gap: 2rem;
 }
 
-/* ===== Hero (foto grande) ===== */
+/* ===== Hero ===== */
 .cw-detail-hero {
     inline-size: 100%;
     aspect-ratio: 21 / 9;
@@ -31,8 +31,7 @@
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
     display: grid;
     place-items: center;
-    border: 1px solid var(--border-dark);
-    box-shadow: 0 24px 46px -30px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .cw-detail-hero img {
@@ -85,7 +84,27 @@
     font-size: 1rem;
 }
 
-/* ===== Info (horário + telefone) ===== */
+/* ===== Rating (NOVO) ===== */
+.cw-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-on-dark-muted);
+}
+
+.cw-rating-stars {
+    color: #f59e0b;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+}
+
+.cw-rating-text strong {
+    color: var(--text-on-dark);
+}
+
+/* ===== Info ===== */
 .cw-detail-info {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -98,8 +117,8 @@
     gap: 0.75rem;
     padding: 1rem;
     border-radius: var(--radius-md);
-    background: linear-gradient(145deg, rgba(22, 45, 72, 0.76), rgba(10, 25, 44, 0.76));
-    border: 1px solid var(--border-dark);
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .info-icon {
@@ -135,8 +154,9 @@
     font-size: 0.95rem;
 }
 
-/* ===== Serviços ===== */
-.cw-services-section {
+/* ===== Secções genéricas ===== */
+.cw-services-section,
+.cw-reviews-section {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -160,7 +180,8 @@
     color: var(--text-on-dark-muted);
 }
 
-.services-list {
+.services-list,
+.cw-reviews-list {
     display: grid;
     gap: 0.75rem;
 }
@@ -181,16 +202,15 @@
     align-items: center;
     gap: 1rem;
     padding: 1.25rem 1.5rem;
-    border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, rgba(22, 45, 72, 0.76), rgba(10, 25, 44, 0.76));
-    border: 1px solid var(--border-dark);
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    transition: border-color 0.15s ease;
     flex-wrap: wrap;
 }
 
 .service-card:hover {
-    border-color: rgba(103, 232, 249, 0.44);
-    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.35);
 }
 
 .service-info {
@@ -247,6 +267,50 @@
     white-space: nowrap;
 }
 
+/* ===== Review card (NOVO) ===== */
+.review-card {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.review-author {
+    font-weight: 600;
+    color: var(--text-on-dark);
+    font-size: 0.95rem;
+}
+
+.review-date {
+    font-size: 0.75rem;
+    color: var(--text-on-dark-muted);
+}
+
+.review-card .reviews-stars {
+    font-size: 1.1rem;
+    color: #f59e0b;
+    letter-spacing: 0.05em;
+}
+
+.review-card .review-view-comentario {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-on-dark);
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
 /* ===== Erro ===== */
 .cw-error {
     padding: 3rem 1.5rem;
@@ -280,5 +344,9 @@
 
     .service-meta {
         justify-content: space-between;
+    }
+
+    .review-card {
+        padding: 1rem 1.25rem;
     }
 }

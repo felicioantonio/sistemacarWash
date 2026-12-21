@@ -1,15 +1,34 @@
-/* ===== Breadcrumb link ===== */
-.breadcrumb-link {
-    color: var(--brand-accent);
+/* ===== Breadcrumb ===== */
+.app-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
     text-decoration: none;
 }
 
-.breadcrumb-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
+.app-breadcrumb {
+    font-size: 0.875rem;
+    color: var(--text-on-dark-muted);
+    margin-inline-start: 0.5rem;
 }
 
-/* ===== Botão "Novo agendamento" no header ===== */
+/* ===== Page header ===== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    margin: 0 0 0.25rem;
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+    color: var(--text-on-dark);
+    letter-spacing: -0.02em;
+}
+
 .page-header .btn-primary {
     text-decoration: none;
     display: inline-flex;
@@ -18,6 +37,12 @@
     min-block-size: 42px;
     padding: 0.55rem 1.1rem;
     font-size: 0.9rem;
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-on-dark-muted);
 }
 
 /* ===== Status tabs ===== */
@@ -63,7 +88,7 @@
     gap: 1rem;
 }
 
-/* ===== Card do agendamento ===== */
+/* ===== Card ===== */
 .appt-card {
     display: flex;
     flex-direction: column;
@@ -72,17 +97,11 @@
     border-radius: var(--radius-md);
     background: rgba(15, 23, 42, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, rgba(22, 45, 72, 0.76), rgba(10, 25, 44, 0.76));
-    border-color: var(--border-dark);
-    box-shadow: 0 16px 30px -28px rgba(0, 0, 0, 0.95);
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.15s ease;
 }
 
 .appt-card:hover {
-    border-color: rgba(103, 232, 249, 0.44);
-    transform: translateY(-3px);
-    box-shadow: 0 25px 38px -28px rgba(0, 0, 0, 0.96);
+    border-color: rgba(56, 189, 248, 0.35);
 }
 
 .appt-card-header {
@@ -99,7 +118,7 @@
     color: var(--text-on-dark);
 }
 
-.appt-card-header .appt-carwash-endereco {
+.appt-carwash-endereco {
     display: block;
     font-size: 0.8125rem;
     color: var(--text-on-dark-muted);
@@ -107,7 +126,6 @@
     margin-block-start: 0.15rem;
 }
 
-/* ===== Corpo ===== */
 .appt-card-body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -140,7 +158,6 @@
     font-weight: 700;
 }
 
-/* ===== Observações ===== */
 .appt-obs {
     padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);
@@ -151,15 +168,16 @@
     font-style: italic;
 }
 
-/* ===== Footer com botão de ação ===== */
 .appt-card-footer {
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
     padding-block-start: 0.75rem;
     border-block-start: 1px solid rgba(148, 163, 184, 0.12);
+    flex-wrap: wrap;
 }
 
+/* ===== Botão cancelar ===== */
 .btn-cancel {
     padding: 0.55rem 1.1rem;
     border: 1.5px solid rgba(239, 68, 68, 0.4);
@@ -182,6 +200,35 @@
 .btn-cancel:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+/* ===== Botão avaliar (NOVO) ===== */
+.btn-action {
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1.5px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+}
+
+.btn-action:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-review {
+    border-color: rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+}
+
+.btn-review:hover:not(:disabled) {
+    background: rgba(245, 158, 11, 0.25);
+    color: #ffffff;
+    border-color: rgba(245, 158, 11, 0.6);
 }
 
 /* ===== Status badges ===== */
@@ -253,6 +300,176 @@
     box-shadow: 0 0 8px #ef4444;
 }
 
+/* ===== Modal (reutilizado em vários) ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    inline-size: min(520px, 100%);
+    max-block-size: 90vh;
+    overflow-y: auto;
+    border-radius: var(--radius-lg);
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: modal-in 0.2s ease-out;
+}
+
+@keyframes modal-in {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-block-end: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--text-on-dark);
+}
+
+.modal-close {
+    inline-size: 32px;
+    block-size: 32px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-on-dark-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--text-on-dark);
+}
+
+.modal-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.modal-body .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.modal-body label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-on-dark);
+}
+
+.required-mark {
+    color: var(--color-danger);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-block-start: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* ===== Rating input (NOVO) ===== */
+.rating-input {
+    display: flex;
+    gap: 0.25rem;
+    margin-block-start: 0.25rem;
+}
+
+.rating-star {
+    font-size: 2rem;
+    line-height: 1;
+    background: transparent;
+    border: 0;
+    padding: 0.25rem;
+    color: rgba(148, 163, 184, 0.4);
+    cursor: pointer;
+    transition: color 0.12s ease, transform 0.1s ease;
+    font-family: inherit;
+}
+
+.rating-star:hover:not(:disabled) {
+    color: rgba(245, 158, 11, 0.7);
+    transform: scale(1.1);
+}
+
+.rating-star--filled {
+    color: #f59e0b;
+}
+
+/* ===== Visualização stars existente (NOVO) ===== */
+.review-view-stars {
+    font-size: 1.75rem;
+    color: #f59e0b;
+    letter-spacing: 0.1em;
+    margin-block-end: 0.75rem;
+}
+
+.review-view-comentario {
+    color: var(--text-on-dark);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    white-space: pre-wrap;
+}
+
+/* ===== Reply box (NOVO) ===== */
+.reply-box {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(14, 165, 233, 0.08);
+    border-inline-start: 3px solid var(--brand-accent);
+    margin-block-start: 0.5rem;
+}
+
+.reply-box-label {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-accent);
+    font-weight: 700;
+}
+
+.reply-box-text {
+    margin: 0;
+    color: var(--text-on-dark);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
 /* ===== Responsivo ===== */
 @media (max-width: 640px) {
     .appt-card-header {
@@ -273,7 +490,50 @@
         flex-direction: column;
     }
 
-    .btn-cancel {
+    .btn-cancel,
+    .btn-action {
         inline-size: 100%;
     }
+}
+
+/* ===== Botão Pagar (NOVO) ===== */
+.btn-pay {
+    border-color: rgba(34, 197, 94, 0.4);
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+.btn-pay:hover:not(:disabled) {
+    background: rgba(34, 197, 94, 0.25);
+    color: #ffffff;
+    border-color: rgba(34, 197, 94, 0.6);
+}
+
+/* ===== Pay summary (modal) ===== */
+.pay-summary {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(148, 163, 184, 0.08);
+    border-inline-start: 3px solid var(--brand-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--text-on-dark-muted);
+}
+
+.pay-summary strong {
+    color: var(--text-on-dark);
+}
+
+.pay-summary-valor {
+    font-size: 1rem;
+    padding-block-start: 0.5rem;
+    margin-block-start: 0.25rem;
+    border-block-start: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.pay-summary-valor strong {
+    color: var(--brand-accent);
+    font-size: 1.15rem;
 }

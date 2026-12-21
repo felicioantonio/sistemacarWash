@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWash — Avaliações</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/my-carwashes.css">
+    <link rel="stylesheet" href="css/my-appointments.css">
+    <link rel="stylesheet" href="css/reviews-manage.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="app-header">
+        <div class="app-brand">
+            <a href="dashboard.html" class="app-brand-link">
+                <span class="app-brand-dot" aria-hidden="true"></span>
+                <strong>SmartWash</strong>
+            </a>
+            <span class="app-breadcrumb">/ Avaliações</span>
+        </div>
+        <div class="app-user">
+            <span id="user-greeting" class="user-greeting">…</span>
+            <span id="user-role" class="role-badge">…</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <header class="page-header">
+            <div>
+                <h1>Avaliações</h1>
+                <p id="reviews-total" class="page-subtitle">A carregar…</p>
+            </div>
+        </header>
+
+        <section id="reviews-list" class="appt-list" aria-label="Lista de avaliações">
+            <div class="cw-empty">A carregar…</div>
+        </section>
+
+        <nav class="pagination" aria-label="Paginação">
+            <button id="btn-prev" class="btn-ghost" type="button" disabled>← Anterior</button>
+            <span id="pagination-info" class="pagination-info">Página 1 de 1</span>
+            <button id="btn-next" class="btn-ghost" type="button" disabled>Próxima →</button>
+        </nav>
+
+    </main>
+
+    <!-- ===== MODAL resposta ===== -->
+    <div id="reply-modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content" role="dialog" aria-modal="true">
+            <header class="modal-header">
+                <h2>Responder à avaliação</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Fechar">×</button>
+            </header>
+
+            <form id="reply-form" novalidate>
+                <div class="modal-body">
+                    <div class="reply-context" id="reply-context"></div>
+                    <div class="field">
+                        <label for="reply-text">A sua resposta <span class="required-mark">*</span></label>
+                        <textarea class="input-dark" id="reply-text" rows="4" maxlength="1000" required
+                            placeholder="Agradeça ou responda ao comentário do cliente…"></textarea>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button type="button" class="btn-ghost" data-close-modal>Cancelar</button>
+                    <button type="submit" class="btn-primary" id="reply-submit">Enviar resposta</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/reviews-manage.js"></script>
+</body>
+
+</html>
